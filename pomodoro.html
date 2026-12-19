@@ -49,15 +49,6 @@ h1 { margin: 0; font-size: 16px; }
   font-size: 11px;
   margin-top: 3px;
 }
-.settings-button {
-  border: 1px solid var(--border);
-  background: white;
-  border-radius: 9px;
-  width: 34px;
-  height: 34px;
-  cursor: pointer;
-  font-size: 18px;
-}
 .tabs {
   display: flex;
   gap: 5px;
@@ -154,7 +145,6 @@ h1 { margin: 0; font-size: 16px; }
   border-radius: 12px;
   background: var(--soft);
 }
-.panel[hidden] { display: none; }
 .line {
   display: flex;
   align-items: center;
@@ -215,9 +205,6 @@ h1 { margin: 0; font-size: 16px; }
       <h1>Mon espace de concentration</h1>
       <div class="subtitle">Pomodoro • Travail & pauses</div>
     </div>
-    <button class="settings-button" id="settings"
-      aria-label="Afficher les réglages"
-      aria-expanded="false">⚙️</button>
   </header>
 
   <div class="tabs">
@@ -247,7 +234,7 @@ h1 { margin: 0; font-size: 16px; }
     <button class="action" id="reset">↺ Réinitialiser</button>
   </div>
 
-  <section class="panel" id="settingsPanel" hidden>
+  <section class="panel" id="settingsPanel" aria-label="Réglages des durées">
     <div class="line">
       <div>
         <strong>Durée de concentration</strong>
@@ -458,14 +445,6 @@ $("breakMinus").addEventListener("click", () =>
 $("breakPlus").addEventListener("click", () =>
   adjust("break", 5)
 );
-
-$("settings").addEventListener("click", () => {
-  const panel = $("settingsPanel");
-  panel.hidden = !panel.hidden;
-  $("settings").setAttribute(
-    "aria-expanded", String(!panel.hidden)
-  );
-});
 
 render();
 </script>
